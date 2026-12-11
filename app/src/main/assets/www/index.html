@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111326">
+<title>Daily GPT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1020;color:#f4f5ff;font-family:Arial,sans-serif}
+.app{height:100dvh;max-width:800px;margin:auto;display:flex;flex-direction:column;padding:15px}
+header{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #343957}
+.logo{background:linear-gradient(135deg,#b5a2ff,#6650d8);color:#17132c;border-radius:14px;padding:12px;font-size:24px;font-weight:bold}
+h2{margin:0;font-size:20px}
+small{color:#aaa}
+main{flex:1;overflow:auto;padding:15px 0}
+.welcome{text-align:center;margin-top:22vh}
+.welcome h1{font-size:27px}
+.welcome p{color:#aaa;line-height:2}
+.msg{padding:13px 16px;margin:12px 0;border-radius:16px;max-width:90%;line-height:1.9;white-space:pre-wrap}
+.user{background:#6551c9;margin-left:auto}
+.bot{background:#202640;margin-right:auto}
+form{display:flex;gap:8px;background:#202640;padding:9px;border-radius:17px}
+textarea{flex:1;background:transparent;color:white;border:0;outline:0;resize:none;font-size:16px;padding:12px}
+button{border:0;border-radius:12px;background:#9b83ff;color:#17132c;padding:12px;font-size:18px}
+.footer{text-align:center;color:#888;font-size:11px;padding:12px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="logo">D</div>
+<div><h2>Daily GPT</h2><small>دستیار هوشمند روزانه</small></div>
+</header>
+<main id="chat">
+<div class="welcome" id="welcome">
+<h1>سلام! 👋</h1>
+<h2>به Daily GPT خوش آمدی</h2>
+<p>چطور می‌تونم کمکت کنم؟<br>سؤالت رو اینجا بنویس.</p>
+</div>
+</main>
+<form id="form">
+<textarea id="input" rows="1" placeholder="پیامت رو بنویس..."></textarea>
+<button type="submit">➤</button>
+</form>
+<div class="footer">Daily GPT · نسخه اولیه</div>
+</div>
+<script>
+const chat=document.getElementById('chat');
+const input=document.getElementById('input');
+document.getElementById('form').addEventListener('submit',function(e){
+e.preventDefault();
+const message=input.value.trim();
+if(!message)return;
+document.getElementById('welcome')?.remove();
+function add(text,type){
+const div=document.createElement('div');
+div.className='msg '+type;
+div.textContent=text;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+add(message,'user');
+input.value='';
+setTimeout(()=>{
+add('پیامت دریافت شد! ❤️ موتور هوش مصنوعی هنوز به این نسخه متصل نشده است.','bot');
+},400);
+});
+</script>
+</body>
+</html>
